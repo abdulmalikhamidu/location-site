@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Location</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+
+  /* data / fintech style background */
+  background:
+    linear-gradient(180deg, #0b1020, #0f172a),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.card{
+  background:#0f172a;
+  color:white;
+  width:90%;
+  max-width:420px;
+  padding:25px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+  text-align:center;
+}
+
+h2{
+  margin-top:0;
+  color:#38bdf8;
+}
+
+p{
+  color:#cbd5f5;
+}
+
+button{
+  background:linear-gradient(90deg,#22d3ee,#38bdf8);
+  color:#02131f;
+  border:none;
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+#result{
+  margin-top:15px;
+  white-space:pre-line;
+  font-size:14px;
+  color:#e5e7eb;
+}
+
+#map{
+  margin-top:15px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Location Data Viewer</h2>
+  <p>Click to allow location and view it on the map.</p>
+
+  <button onclick="getLocation()">Get my location</button>
+
+  <div id="result"></div>
+  <div id="map"></div>
+
+</div>
+
+<script>
+function getLocation(){
+
+  if(!navigator.geolocation){
+    document.getElementById("result").innerText =
+      "Location is not supported on this device.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(showPosition, showError);
+}
+
+function showPosition(position){
+
+  var lat = position.coords.latitude;
+  var lon = position.coords.longitude;
+
+  document.getElementById("result").innerText =
+    "Latitude: " + lat + "\nLongitude: " + lon;
+
+  document.getElementById("map").innerHTML =
+    '<iframe width="100%" height="250" frameborder="0" ' +
+    'src="https://www.openstreetmap.org/export/embed.html?bbox=' +
+    (lon-0.01) + '%2C' + (lat-0.01) + '%2C' +
+    (lon+0.01) + '%2C' + (lat+0.01) +
+    '&layer=mapnik&marker=' + lat + '%2C' + lon +
+    '"></iframe>';
+}
+
+function showError(){
+  document.getElementById("result").innerText =
+    "Location permission was denied.";
+}
+</script>
+
+</body>
+</html>
